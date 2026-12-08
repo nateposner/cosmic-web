@@ -1,0 +1,28 @@
+{
+ "id": "matter",
+ "title": "2M++ density reconstruction (Carrick et al. 2015)",
+ "file": "volume.rg8",
+ "size": 160,
+ "channels": [
+  "density",
+  "validity"
+ ],
+ "halfWidth": 273.973,
+ "encoding": {
+  "quantity": "log10(1 + delta_g*)",
+  "vMin": -1.0,
+  "vMax": 1.176091
+ },
+ "smoothingMpc": 5.48,
+ "parameters": {
+  "H0": 73.0,
+  "deltaMin": -0.9,
+  "deltaMax": 14.0,
+  "zoaValidity": 0.0,
+  "edgeFadeMpc": 12.0
+ },
+ "stats": {
+  "fractionClippedHigh": 1.9e-05,
+  "correlationWithGalaxyDensity": 0.758
+ }
+}

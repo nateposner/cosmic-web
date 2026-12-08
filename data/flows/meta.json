@@ -1,0 +1,29 @@
+{
+ "id": "flows",
+ "title": "Predicted flow lines (Carrick et al. 2015)",
+ "points": "points.i16",
+ "positionScale": 0.006561479537339396,
+ "timeScale": 5.138157971227668e-05,
+ "lengths": "lengths.u16",
+ "extraLineCount": 2185,
+ "lineCount": 4496,
+ "pointCount": 126302,
+ "maxTime": 1.6836,
+ "speedPercentiles_5_50_95": [
+  104.0,
+  366.0,
+  801.0
+ ],
+ "localGroup": {
+  "speed": 706.0,
+  "l": 276.5,
+  "b": 34.8
+ },
+ "parameters": {
+  "H0": 73.0,
+  "seedSpacingMpc": 26.0,
+  "maxRadiusMpc": 215.0,
+  "stepMpc": 1.5,
+  "minSpeedKms": 40.0
+ }
+}

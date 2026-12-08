@@ -1,0 +1,352 @@
+[
+ {
+  "name": "Milky Way",
+  "note": "you are here",
+  "position": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": 1.5,
+  "group": "home"
+ },
+ {
+  "name": "Virgo Cluster",
+  "position": [
+   -3.2,
+   13.98,
+   -0.59
+  ],
+  "size": 8,
+  "group": "clusters"
+ },
+ {
+  "name": "Fornax Cluster",
+  "position": [
+   -1.79,
+   -13.68,
+   -12.45
+  ],
+  "size": 8,
+  "group": "clusters"
+ },
+ {
+  "name": "Coma Cluster",
+  "position": [
+   0.56,
+   100.64,
+   14.67
+  ],
+  "size": 18,
+  "group": "clusters"
+ },
+ {
+  "name": "Perseus–Pisces Supercluster",
+  "position": [
+   70.36,
+   -15.11,
+   -18.28
+  ],
+  "size": 40,
+  "group": "superclusters"
+ },
+ {
+  "name": "Hydra Cluster",
+  "position": [
+   -33.82,
+   29.03,
+   -34.3
+  ],
+  "size": 10,
+  "group": "clusters"
+ },
+ {
+  "name": "Centaurus Cluster",
+  "position": [
+   -42.94,
+   18.72,
+   -9.48
+  ],
+  "size": 10,
+  "group": "clusters"
+ },
+ {
+  "name": "Norma Cluster · Great Attractor",
+  "position": [
+   -67.72,
+   -9.53,
+   8.38
+  ],
+  "size": 20,
+  "group": "clusters"
+ },
+ {
+  "name": "Shapley Concentration",
+  "position": [
+   -176.43,
+   106.4,
+   -4.88
+  ],
+  "size": 60,
+  "group": "superclusters"
+ },
+ {
+  "name": "Hercules Supercluster",
+  "position": [
+   -29.05,
+   93.1,
+   113.74
+  ],
+  "size": 50,
+  "group": "superclusters"
+ },
+ {
+  "name": "Local Void",
+  "position": [
+   22.6,
+   -9.59,
+   22.6
+  ],
+  "size": 14,
+  "group": "voids"
+ },
+ {
+  "name": "Hercules Void",
+  "position": [
+   -16.44,
+   54.79,
+   68.49
+  ],
+  "size": 30,
+  "group": "voids"
+ },
+ {
+  "name": "Sculptor Void",
+  "position": [
+   -16.44,
+   -23.29,
+   -23.29
+  ],
+  "size": 14,
+  "group": "voids"
+ },
+ {
+  "name": "Eridanus Void",
+  "position": [
+   -42.47,
+   -28.77,
+   -68.49
+  ],
+  "size": 25,
+  "group": "voids"
+ },
+ {
+  "name": "Abell 262",
+  "position": [
+   57.41,
+   -26.81,
+   -2.18
+  ],
+  "size": 6,
+  "minor": true,
+  "group": "clusters"
+ },
+ {
+  "name": "Abell 1367",
+  "position": [
+   -3.56,
+   92.79,
+   -17.22
+  ],
+  "size": 6,
+  "minor": true,
+  "group": "clusters"
+ },
+ {
+  "name": "Abell 2197",
+  "position": [
+   27.63,
+   78.21,
+   97.16
+  ],
+  "size": 6,
+  "minor": true,
+  "group": "clusters"
+ },
+ {
+  "name": "Abell 347",
+  "position": [
+   71.27,
+   -22.04,
+   -7.19
+  ],
+  "size": 6,
+  "minor": true,
+  "group": "clusters"
+ },
+ {
+  "name": "Abell 569",
+  "position": [
+   65.4,
+   36.32,
+   -35.83
+  ],
+  "size": 6,
+  "minor": true,
+  "group": "clusters"
+ },
+ {
+  "name": "Abell 194",
+  "position": [
+   31.48,
+   -61.61,
+   -9.42
+  ],
+  "size": 6,
+  "minor": true,
+  "group": "clusters"
+ },
+ {
+  "name": "Abell 2634",
+  "position": [
+   87.85,
+   -75.0,
+   51.12
+  ],
+  "size": 6,
+  "minor": true,
+  "group": "clusters"
+ },
+ {
+  "name": "Abell 397",
+  "position": [
+   96.95,
+   -75.66,
+   -52.92
+  ],
+  "size": 6,
+  "minor": true,
+  "group": "clusters"
+ },
+ {
+  "name": "Abell 576",
+  "position": [
+   132.88,
+   77.83,
+   -51.03
+  ],
+  "size": 6,
+  "minor": true,
+  "group": "clusters"
+ },
+ {
+  "name": "Abell 4038",
+  "position": [
+   -10.58,
+   -113.24,
+   13.52
+  ],
+  "size": 6,
+  "minor": true,
+  "group": "clusters"
+ },
+ {
+  "name": "Abell 634",
+  "position": [
+   87.52,
+   66.34,
+   -28.28
+  ],
+  "size": 6,
+  "minor": true,
+  "group": "clusters"
+ },
+ {
+  "name": "Abell 779",
+  "position": [
+   41.43,
+   74.33,
+   -48.5
+  ],
+  "size": 6,
+  "minor": true,
+  "group": "clusters"
+ },
+ {
+  "name": "Abell 2806",
+  "position": [
+   -53.19,
+   -95.67,
+   -21.21
+  ],
+  "size": 6,
+  "minor": true,
+  "group": "clusters"
+ },
+ {
+  "name": "Abell 1736",
+  "position": [
+   -123.88,
+   87.98,
+   -0.71
+  ],
+  "size": 6,
+  "minor": true,
+  "group": "clusters"
+ },
+ {
+  "name": "Abell 548",
+  "position": [
+   -8.07,
+   -55.49,
+   -165.59
+  ],
+  "size": 6,
+  "minor": true,
+  "group": "clusters"
+ },
+ {
+  "name": "Indus Cluster",
+  "position": [
+   -40.04,
+   -47.21,
+   23.21
+  ],
+  "size": 6,
+  "minor": true,
+  "group": "clusters"
+ },
+ {
+  "name": "Abell 3537",
+  "position": [
+   -62.18,
+   38.54,
+   -9.13
+  ],
+  "size": 6,
+  "minor": true,
+  "group": "clusters"
+ },
+ {
+  "name": "Abell 119",
+  "position": [
+   77.9,
+   -164.61,
+   -2.11
+  ],
+  "size": 6,
+  "minor": true,
+  "group": "clusters"
+ },
+ {
+  "name": "Abell 2877",
+  "position": [
+   -29.32,
+   -90.72,
+   -23.33
+  ],
+  "size": 6,
+  "minor": true,
+  "group": "clusters"
+ }
+]

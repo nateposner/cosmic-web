@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#01010a" />
+    <meta
+      name="description"
+      content="An interactive 3D map of 43,000 real galaxies within a billion light-years of the Milky Way."
+    />
+    <title>Cosmic Web</title>
+    <!-- A small glowing dot as the tab icon, written inline so there is no extra file to fetch. -->
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2301010a'/%3E%3Ccircle cx='16' cy='16' r='9' fill='%236f9bff' opacity='.35'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23eef3ff'/%3E%3C/svg%3E"
+    />
+    <script type="module" crossorigin src="./assets/index-Ba34k9en.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BtOaQG3W.css">
+  </head>
+  <body>
+    <canvas id="scene" aria-label="3D map of nearby galaxies"></canvas>
+    <!-- Landmark labels are placed here by src/labels.js -->
+    <div id="labels" aria-hidden="true"></div>
+
+    <header id="title">
+      <h1>Cosmic Web</h1>
+      <p id="subtitle">&nbsp;</p>
+    </header>
+
+    <!-- Name of the galaxy under the mouse pointer. Filled in by src/ui.js. -->
+    <div id="hover-name" aria-hidden="true"></div>
+
+    <aside id="info" hidden aria-live="polite">
+      <button id="info-close" class="icon-button" aria-label="Close and deselect">&times;</button>
+      <h2 id="info-name"></h2>
+      <p id="info-aka"></p>
+      <dl>
+        <dt>Distance</dt>
+        <dd id="info-distance"></dd>
+        <dt>Velocity</dt>
+        <dd id="info-velocity"></dd>
+        <dt>Type</dt>
+        <dd id="info-type"></dd>
+        <dt>Catalog</dt>
+        <dd id="info-id"></dd>
+      </dl>
+      <p id="info-note"></p>
+    </aside>
+
+    <!-- Bottom-left: everything that explains what is on screen, in one place. -->
+    <footer id="footer">
+      <!-- The short explanations. "Read more" opens the full text in the middle of the screen. -->
+      <div id="descriptions">
+        <div class="accordion open" id="links-panel">
+          <div>
+            <p id="links-note">
+              Lines join neighboring galaxies as a visual aid. They are computed from the galaxy positions and are not
+              observed structures.
+            </p>
+          </div>
+        </div>
+
+        <div class="accordion" id="matter-panel">
+          <div>
+            <!-- Legend for the glow; filled in by src/ui.js from CONFIG.matter. -->
+            <div id="matter-legend"></div>
+            <p id="matter-note">
+              The violet glow is an estimate of where the matter is. It is not a picture of dark matter, which cannot
+              be seen. Astronomers mapped where galaxies are and how much light they give off, assumed that mass
+              follows light, and checked that assumption against how galaxies actually move (Carrick et al. 2015).
+            </p>
+          </div>
+        </div>
+
+        <div class="accordion" id="flows-panel">
+          <div>
+            <!-- Legend for the flow lines; filled in by src/ui.js from CONFIG.flows. -->
+            <div id="flows-legend"></div>
+            <p id="flows-note">
+              The moving lines show where matter is predicted to be heading, over and above the expansion of the
+              universe. They are calculated from the matter estimate using gravity, not measured galaxy by galaxy
+              (Carrick et al. 2015). Color and pulse speed show how fast.
+            </p>
+          </div>
+        </div>
+
+        <div class="accordion open" id="read-more-panel">
+          <div>
+            <button id="read-more">
+              <!-- Expand icon: four corners pointing outward. -->
+              <svg viewBox="0 0 12 12" width="10" height="10" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M1 4.2V1h3.2M7.8 1H11v3.2M11 7.8V11H7.8M4.2 11H1V7.8" />
+              </svg>
+              Read more
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="legend-row">
+        <!-- The "Color by" menu opens upward from the layers button. Its entries
+             are built by src/ui.js from COLOR_MODES in src/config.js. -->
+        <div id="menu" hidden>
+          <h3>Color by</h3>
+          <div id="menu-modes" role="radiogroup" aria-label="Color by"></div>
+        </div>
+        <button id="menu-button" aria-label="Choose what the colors show" aria-expanded="false" aria-controls="menu">
+          <!-- Layers icon: three stacked sheets. -->
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+            <path d="M12 3.5 21 8.5 12 13.5 3 8.5Z" />
+            <path d="M3 12.2 12 17.2 21 12.2" />
+            <path d="M3 15.9 12 20.9 21 15.9" />
+          </svg>
+        </button>
+        <!-- What the colors mean; filled in by src/ui.js for the current color mode. -->
+        <div id="legend">
+          <div id="legend-title"></div>
+          <div id="legend-body"></div>
+        </div>
+      </div>
+
+      <!-- Layer checkboxes. Checking Links or Matter also opens its explanation above. -->
+      <div id="layers">
+        <label class="check"><input type="checkbox" id="toggle-links" checked /><span class="box"></span>Links</label>
+        <label class="check"><input type="checkbox" id="toggle-matter" /><span class="box"></span>Matter</label>
+        <label class="check"><input type="checkbox" id="toggle-flows" /><span class="box"></span>Flows</label>
+
+        <!-- Labels has sub-options that branch out to its right. -->
+        <div id="labels-control">
+          <label class="check"><input type="checkbox" id="toggle-labels" checked /><span class="box"></span>Labels</label>
+          <div id="label-groups" class="branch">
+            <label class="check twig"><input type="checkbox" data-group="clusters" checked /><span class="box"></span>Clusters</label>
+            <label class="check twig"><input type="checkbox" data-group="superclusters" checked /><span class="box"></span>Superclusters</label>
+            <label class="check twig"><input type="checkbox" data-group="voids" checked /><span class="box"></span>Voids</label>
+            <!-- Folds the three options back into Labels. -->
+            <button id="labels-done" aria-label="Done choosing labels">
+              <svg viewBox="0 0 12 12" width="9" height="9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.4 4.8 9 10 3" /></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Search. Run by src/search.js. -->
+    <div id="search" hidden>
+      <div id="search-row">
+      <input
+        id="search-input"
+        type="search"
+        placeholder="Search galaxies and landmarks"
+        aria-label="Search galaxies and landmarks"
+        autocomplete="off"
+        autocapitalize="off"
+        spellcheck="false"
+        enterkeyhint="go"
+      />
+        <button id="search-close" aria-label="Close search">&times;</button>
+      </div>
+      <!-- Shown while nothing is typed: every searchable thing, by category.
+           Built by src/search.js. -->
+      <div id="search-browse"></div>
+      <ul id="search-results" role="listbox" aria-label="Results"></ul>
+      <p id="search-empty" hidden>Nothing by that name in this map.</p>
+    </div>
+
+    <!-- The guided tour's caption card. Run by src/tour.js; stops are in src/tourStops.js. -->
+    <section id="tour" hidden aria-live="polite">
+      <div id="tour-head">
+        <span id="tour-step"></span>
+        <button id="tour-exit" aria-label="Leave the tour">&times;</button>
+      </div>
+      <h2 id="tour-title"></h2>
+      <p id="tour-caption"></p>
+      <div id="tour-buttons">
+        <button id="tour-sources">Sources</button>
+        <span class="spacer"></span>
+        <button id="tour-back">Back</button>
+        <button id="tour-next">Next</button>
+      </div>
+      <div id="tour-track"><div id="tour-progress"></div></div>
+    </section>
+
+    <!-- Scale bar, bottom center. -->
+    <div id="scale" title="Scale at the point the camera is orbiting">
+      <div id="scale-bar"></div>
+      <span id="scale-label"></span>
+    </div>
+
+    <nav id="controls">
+      <button id="open-search" aria-label="Search" aria-controls="search">
+        <!-- Magnifying glass. -->
+        <svg viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="5" cy="5" r="3.6" />
+          <path d="M7.8 7.8 11 11" />
+        </svg>
+        Search
+      </button>
+      <button id="start-tour">Tour</button>
+      <button id="go-home">Home</button>
+      <button id="open-about">About</button>
+    </nav>
+
+    <div id="about" class="overlay" hidden role="dialog" aria-labelledby="about-title">
+      <div class="overlay-card">
+        <button id="about-close" class="icon-button" aria-label="Close">&times;</button>
+        <h2 id="about-title">Cosmic Web</h2>
+        <p>
+          A map of the nearby universe: every point is a real galaxy from the 2MASS Redshift Survey, placed where it
+          lies around the Milky Way, out to about a billion light-years. Color shows how crowded each region is (the
+          layers button at the bottom left offers other views), and the dark wedge through the map is the part of the sky hidden behind our own galaxy&rsquo;s disk.
+        </p>
+        <h3>What is measured and what is estimated</h3>
+        <p>
+          Directions on the sky are measured. Distances are estimated from each galaxy&rsquo;s redshift using the
+          Hubble law (H<sub>0</sub> = 73 km/s/Mpc), except for about 140 of the nearest galaxies, which have directly
+          measured distances. Galaxies in the same group are placed together at the group&rsquo;s distance. The lines
+          are computed: each galaxy is joined to its nearest neighbors to make the filaments easier to see. They are
+          not observed objects.
+        </p>
+        <h3>Data</h3>
+        <ul>
+          <li>
+            Galaxies:
+            <a href="http://tdc-www.harvard.edu/2mrs/" target="_blank" rel="noopener">2MASS Redshift Survey</a>, Huchra
+            et al. 2012, ApJS 199, 26.
+          </li>
+          <li>Galaxy groups: Tully 2015, AJ 149, 171.</li>
+          <li>Nearby distances: Karachentsev, Makarov &amp; Kaisina 2013, AJ 145, 101.</li>
+          <li>Matter density: Carrick, Turnbull, Lavaux &amp; Hudson 2015, MNRAS 450, 317.</li>
+          <li>
+            Names: <a href="https://github.com/mattiaverga/OpenNGC" target="_blank" rel="noopener">OpenNGC</a> by
+            Mattia Verga, CC BY-SA 4.0.
+          </li>
+          <li>Cluster labels: Abell, Corwin &amp; Olowin 1989, ApJS 70, 1.</li>
+          <li>
+            Catalogs obtained through
+            <a href="https://vizier.cds.unistra.fr/" target="_blank" rel="noopener">VizieR</a>; landmark positions from
+            SIMBAD (CDS, Strasbourg) and Tully et al. 2019, ApJ 880, 24.
+          </li>
+        </ul>
+        <p class="fine">
+          Made by Nate Posner. Inspired by <em>100,000 Stars</em> and Kim Albrecht&rsquo;s <em>The Cosmic Web</em>.
+        </p>
+      </div>
+    </div>
+
+    <!-- The "Read more" reader. src/ui.js fills #reader-body from the templates below,
+         one section per layer that is switched on. -->
+    <div id="reader" class="overlay" hidden role="dialog" aria-label="About these layers">
+      <div class="overlay-card">
+        <button id="reader-close" class="icon-button" aria-label="Close">&times;</button>
+        <div id="reader-body"></div>
+      </div>
+    </div>
+
+    <template id="read-links">
+      <h2>Links</h2>
+      <p>
+        The lines join neighboring galaxies as a visual aid. They are computed from the galaxy positions and are not
+        observed structures.
+      </p>
+      <p>
+        They are drawn by finding the shortest set of lines that connects every galaxy to the rest without forming
+        loops, which naturally runs along the filaments of the web. Lines that would have to cross a gap of more than
+        about 33 million light-years are then removed, and that is what separates the web into strands with voids
+        between them.
+      </p>
+      <p>
+        Real filaments are not thin threads. They are broad streams of gas, dark matter and galaxies, and where a line
+        runs here tells you only that two galaxies are close neighbors in this survey.
+      </p>
+    </template>
+
+    <template id="read-flows">
+      <h2>Flows</h2>
+      <p>
+        The moving lines show where matter is predicted to be heading, over and above the expansion of the universe.
+        They are calculated from the matter estimate using gravity, not measured galaxy by galaxy (Carrick et al.
+        2015). Color runs from magenta for the slowest flow to yellow for the fastest, and the pulses move faster where the flow does.
+      </p>
+      <p>
+        Everything in the universe is moving apart as space expands. On top of that, gravity pulls matter out of the
+        emptier regions and toward the denser ones. These lines trace only that second motion: follow one and you move
+        from a void, along a filament, toward a great concentration of mass.
+      </p>
+      <p>
+        How do we know the prediction is any good? At our own position it gives a speed of about 700 kilometers a
+        second, pointing within five degrees of the direction in which our group of galaxies is actually measured to
+        be moving. Typical speeds here are a few hundred kilometers a second.
+      </p>
+      <p>
+        A line is a snapshot of the direction of flow today. It is not the path a galaxy will follow: at these speeds
+        a galaxy would need longer than the age of the universe to travel the length of a line, and the pattern will
+        have changed long before then. The moving pulses show direction and relative speed, hugely sped up.
+      </p>
+    </template>
+
+    <template id="read-matter">
+      <h2>Matter</h2>
+      <p>
+        The violet glow is an estimate of where the matter is. It is not a picture of dark matter, which cannot be
+        seen. Astronomers mapped where galaxies are and how much light they give off, assumed that mass follows light,
+        and checked that assumption against how galaxies actually move (Carrick et al. 2015).
+      </p>
+      <p>
+        About five-sixths of this matter is dark. The glow is smoothed over about 18 million light-years, and nothing
+        is drawn where the survey has no data, including the band hidden behind the Milky Way.
+      </p>
+      <p>
+        The glow begins where the estimated density is a little over twice the cosmic average, so its outline is a
+        contour of a smoothed map and not the edge of an object. The estimate reaches about 900 million light-years
+        from us, and less far over much of the sky, so it covers the inner part of the galaxy map only.
+      </p>
+    </template>
+
+    <div id="loading">
+      <p id="loading-text">Gathering galaxies</p>
+      <div id="loading-track"><div id="loading-fill"></div></div>
+    </div>
+
+  </body>
+</html>

@@ -1,0 +1,43 @@
+{
+ "id": "2mrs",
+ "title": "2MASS Redshift Survey",
+ "count": 43066,
+ "linkCount": 30748,
+ "units": "Mpc",
+ "frame": "supergalactic Cartesian, Milky Way at origin",
+ "radius": 328.7,
+ "files": {
+  "positions": "positions.f32",
+  "absMag": "absmag.f32",
+  "density": "density.f32",
+  "morph": "morph.u8",
+  "links": "links.u16",
+  "details": "details.json",
+  "landmarks": "landmarks.json"
+ },
+ "parameters": {
+  "H0": 73.0,
+  "localFrameBelow": 1500.0,
+  "cmbFrameAbove": 4500.0,
+  "vMax": 24000.0,
+  "densityK": 8,
+  "linkMaxFactor": 4.0,
+  "linkMaxMpc": 10.0,
+  "linkNearestFactor": 1.0
+ },
+ "stats": {
+  "absMagPercentiles_1_50_99": [
+   -26.291,
+   -24.421,
+   -20.638
+  ],
+  "densityPercentiles_1_5_50_95_99": [
+   -1.329,
+   -0.962,
+   -0.002,
+   2.01,
+   2.546
+  ],
+  "measuredDistances": 140
+ }
+}
